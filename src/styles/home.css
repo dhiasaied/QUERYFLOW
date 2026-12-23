@@ -1,0 +1,205 @@
+html[data-route='home'] .stage {
+  pointer-events: none;
+}
+.home {
+  position: relative;
+  z-index: 1;
+}
+html[data-route='home'] .header {
+  height: calc(var(--header) + 20px);
+  padding-bottom: 20px;
+  background: linear-gradient(var(--paper) 64%, transparent);
+}
+.hero,
+.chapter {
+  min-height: 100svh;
+  padding: var(--header) clamp(20px, 5vw, 88px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.chapter {
+  min-height: 135svh;
+}
+.hero h1 {
+  max-width: 7.4em;
+  font-size: clamp(44px, 5.5vw, 88px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.hero > p {
+  max-width: 25em;
+  margin: 24px 0 30px;
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: var(--soft);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-actions .button,
+.sandbox-call .button {
+  min-height: 50px;
+  padding: 0 20px;
+}
+.chapter-card {
+  width: min(410px, 100%);
+  padding: 26px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.chapter code {
+  white-space: nowrap;
+}
+.chapter h2 {
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.chapter p {
+  margin-top: 14px;
+  font-size: 18px;
+  color: var(--soft);
+}
+.chapter .code {
+  margin-top: 18px;
+  border-radius: 10px;
+}
+
+.lessons {
+  position: relative;
+  padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 88px) clamp(56px, 7vw, 96px);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.lessons > h2 {
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.lessons > p {
+  max-width: 34em;
+  margin: 16px 0 48px;
+  font-size: 18px;
+  color: var(--soft);
+}
+.lesson-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 3.4fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.lesson-row h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.lesson-row ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.lesson-row a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px;
+  background: var(--raised);
+  border: 1.5px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--edge);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.lesson-row a:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--coral);
+}
+.lesson-row strong {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.lesson-row a span {
+  margin: 6px 0 18px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.lesson-row small {
+  margin-top: auto;
+  color: var(--muted);
+  font: 500 13px var(--mono);
+}
+.sandbox-call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.sandbox-call h3 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sandbox-call p {
+  max-width: 34em;
+  margin-top: 6px;
+  color: var(--soft);
+}
+.footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 26px clamp(20px, 5vw, 88px);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer a {
+  margin-right: 18px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    justify-content: flex-start;
+    padding-top: calc(var(--header) + 5svh);
+  }
+  .hero h1 {
+    font-size: clamp(42px, 11vw, 76px);
+  }
+  .hero > p {
+    margin: 16px 0 20px;
+  }
+  .chapter {
+    justify-content: flex-end;
+    padding-bottom: 5svh;
+  }
+  .chapter-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 18px;
+  }
+  .chapter p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .chapter h2 {
+    font-size: 27px;
+  }
+  .lesson-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
